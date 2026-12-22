@@ -269,7 +269,7 @@ Capture backend selection is the thing that actually goes wrong here.
 > (`fix(linux/kms): use same methodology for display name matching and list generation`,
 > `fix(linux/kms)!: Use connector type index from KMS instead of self calculation` — both
 > present in this base). There is still **no test** guarding it; see
-> [`CLAUDE.md` §5](./CLAUDE.md).
+> [`docs/meow/testing.md`](./docs/meow/testing.md).
 
 ---
 

@@ -64,23 +64,10 @@ untested display-enumeration bug in it blacked out both monitors during developm
 Upstream has since fixed that class of bug (`fix(linux/kms): use same methodology for
 display name matching and list generation`) — with no test guarding it.
 
-### Rules
-
-1. **Every change to `src/meow/` ships with tests.** No exceptions, no "I'll add them
-   after".
-2. **Every bug fix starts with a failing test** that reproduces it. If you cannot
-   write one, say so explicitly and explain why — do not skip silently.
-3. **Touching an untested upstream module?** Add characterization tests for the
-   existing behaviour *first*, so you can prove your change didn't alter it.
-4. **Prefer testing real behaviour over mocks.** A test that asserts a mock was called
-   proves nothing about whether streaming works.
-5. **Display/capture logic must be testable without hardware.** Enumeration, name
-   matching, and mode selection are pure functions over device descriptions — extract
-   them so they can be tested. That is what would have caught the KMS bug.
-
 ### Priority order for new tests
 
-1. `config.cpp` — parsing, defaults, validation of untrusted input. Fully untested today.
+1. `config.cpp` — parsing, defaults, validation of untrusted input. (Config persistence and
+   preset names are now tested; parsing and validation are not.)
 2. `nvhttp.cpp` **beyond pairing** — the client-list, app-list, and launch endpoints.
    Pairing is already covered by `test_http_pairing.cpp`; the rest of this security
    boundary is not.

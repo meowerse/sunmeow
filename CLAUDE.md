@@ -4,10 +4,10 @@ Host-side streaming server. Fork of **LizardByte/Sunshine** (`master`; our defau
 `sunshine-base`). Read this before your first edit. Section numbers are cited from
 `README.meow.md`, `TOUCHPOINTS.md` and `ci.yml`; keep them stable.
 
-Upstream's `AGENTS.md` rules still bind and are imported here. They cover: doxygen on
-everything (the build fails without it), localization only in `en`, `.clang-format`, tests
-for changed code, the Windows msys2 build prefix, and never opening issues or PRs in the
-LizardByte org (ours go to `meowerse/sunmeow`).
+Upstream's `AGENTS.md` rules still bind and are imported here: doxygen on everything (the
+build fails without it), localization only in `en`, `.clang-format`, tests for changed code,
+the Windows msys2 build prefix, and no issues or PRs in the LizardByte org (ours go to
+`meowerse/sunmeow`).
 
 @AGENTS.md
 
@@ -16,7 +16,7 @@ Reference docs (read when the task needs them):
 - `docs/meow/upstream-sync.md`: dated drift measurements and submodule states. Read when you plan a sync or check a submodule.
 - `docs/meow/testing.md`: test inventory, known gaps, priorities. Read when you add tests.
 - `docs/meow/TOUCHPOINTS.md`: registry of upstream edits. Read before editing an upstream file.
-- `README.meow.md`: fork build and run notes. `docs/meow/going-live.md`, `docs/meow/viewport-following.md`: feature notes.
+- `README.meow.md` (build and run), `docs/meow/going-live.md`, `docs/meow/viewport-following.md`: fork notes.
 
 ## 1. What this repo is
 
@@ -27,10 +27,9 @@ isolated module under section 2, never by merging Apollo.
 
 Remote-name trap: remote names are local and have been the reverse of what you would guess
 (`origin-upstream` was Sunshine and `upstream` was Apollo). Run `git remote -v` before every
-fetch or merge. Fetching or merging the Apollo remote pulls Apollo into the tree. For a
-fresh clone use unambiguous names:
-`git remote add sunshine https://github.com/LizardByte/Sunshine.git` and
-`git remote add apollo https://github.com/ClassicOldSong/Apollo.git`.
+fetch or merge: merging the Apollo remote pulls Apollo into the tree. In a fresh clone name
+them `sunshine` (https://github.com/LizardByte/Sunshine.git) and `apollo`
+(https://github.com/ClassicOldSong/Apollo.git).
 
 ## 2. Additive-only (prime directive)
 
@@ -62,7 +61,7 @@ cannot carry a comment (JSON) are recorded in the registry without a marker.
 
 ## 4. Syncing with upstream
 
-Monthly at minimum; small syncs are cheap. Sync only from the remote that points at
+Monthly at minimum. Sync only from the remote that points at
 LizardByte/Sunshine (check `git remote -v`):
 
 ```bash
@@ -92,12 +91,14 @@ git merge $SUNSHINE
 
 ## 5. Testing
 
-- Every change to `src/meow/` ships with tests (GoogleTest, under `tests/unit/meow/`).
-- Every bug fix starts with a failing test; if you cannot write one, say why.
-- Touching an untested upstream module: add characterization tests first.
-- Prefer real behaviour over mocks. Make display and capture logic testable without
-  hardware (pure functions over device descriptions). `tools/meow/` holds the on-hardware probes.
-- The Linux capture backends and `rtsp.cpp` have little or no coverage; see
+1. Every change to `src/meow/` ships with tests (GoogleTest, `tests/unit/meow/`).
+2. Every bug fix starts with a failing test; if you cannot write one, say why.
+3. Touching an untested upstream module: add characterization tests first.
+4. Prefer real behaviour over mocks: a mock-was-called test proves nothing about streaming.
+5. Make display and capture logic testable without hardware (pure functions over device
+   descriptions). `tools/meow/` holds the on-hardware probes.
+
+The Linux capture backends and `rtsp.cpp` have little or no coverage; see
   `docs/meow/testing.md` for the current gaps and priorities.
 
 ## 6. The gate: run before every push
@@ -107,6 +108,8 @@ cmake -B build -G Ninja -DBUILD_TESTS=ON
 cmake --build build
 ./build/tests/test_sunshine        # full suite must pass
 ```
+
+The gate, CI and `README.meow.md` use `build/` (gitignored), not upstream's `cmake-build-` prefix.
 
 Nothing is pushed on a red gate. For any change to capture, encoding or input, also stream
 once and confirm picture and keyboard work. CI (`ci.yml`, pull requests and pushes to
