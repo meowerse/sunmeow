@@ -77,7 +77,8 @@ git merge $SUNSHINE
   is silent data loss. Read both sides of every hunk and keep both intents.
 - If you cannot tell what a side meant, stop and ask a human. Delete-versus-edit and rename
   conflicts drop content most often; decide those out loud.
-- Loss check: `git log --oneline backup/sync-<date>..HEAD` (our commits present) and
+- Loss check after committing the merge: `git log --oneline HEAD..backup/sync-<date>` must print nothing
+  (no commit of ours is missing), read `git diff backup/sync-<date>` for dropped lines, and
   `git grep -nE '^(<<<<<<<|=======|>>>>>>>)'` (no markers). Then run the gate (section 6):
   a merge resolution is new, unreviewed code.
 - Submodules: a clean `git submodule status` proves nothing about currency. Check where
@@ -99,7 +100,7 @@ git merge $SUNSHINE
    descriptions). `tools/meow/` holds the on-hardware probes.
 
 The Linux capture backends and `rtsp.cpp` have little or no coverage; see
-  `docs/meow/testing.md` for the current gaps and priorities.
+`docs/meow/testing.md` for the current gaps and priorities.
 
 ## 6. The gate: run before every push
 
